@@ -1,0 +1,182 @@
+:defaults: ../../../resources/defaults
+include::{defaults}/asciidoc/commons.adoc[]
+= Votre mise à niveau est-elle vraiment écologique{nbsp}? 
+
+[.subtitle]
+Évolution des émissions de carbone dans les frameworks web Python 
+
+[.authors]
+****
+ 
+[.author]
+--
+[.name]
+Fernando K. G. de Amorim, Vinicius R. de Carvalho, Daniel Cordeiro, +
+Marcelo M. Eler
+
+[.institution]
+Université de São Paulo 
+--
+
+[.author] 
+--
+[.name.speaker]
+Gerson Sunyé
+
+[.institution]
+Nantes Université
+--
+****
+
+[.impact]
+== Introduction
+
+
+== Cycle de développement logiciel simplifié
+
+image::simplified-sdl.png[align=center]
+
+[.columns]
+== Graphe de dépendance entre artefacts
+
+[.colum.is-two-thirds]
+image::ssc-base.png[align=center]
+
+[.column]
+.Exemple concret
+* *CorrectExam* (_développé à l'Université de Rennes_)
+* ≈ 400 dépendances Java
+* ≈ 5 000 dépendances JavaScript
+* ≈ 100 paquets Linux
+
+
+[.columns]
+== Chaîne d'approvisionnement logicielle
+
+[.column.is-two-thirds]
+image::ssc-providers.png[align=center,height=800px]
+
+[.column]
+.Fournisseurs
+* Chaque artefact est fourni par un projet différent, qui dispose de ses propres{nbsp}:
+** Développeurs
+** Outils
+** Méthode de développement
+** Licence
+
+[.columns.wrap]
+== 2025 Numbers
+
+[.column]
+image::sonatype-growth.png[align=center,width=800px]
+
+[.column]
+image::sonatype-downloads.png[align=center,width=600px]
+
+[.column]
+[.block]
+About 8M  Software Artifacts Currently Available (Java, JavaScript, Python, .NET) +
+(Sonatype Report 2025)
+
+[.columns]
+== Upstream Risks
+
+[.column.is-two-thirds]
+image::ssc-problems.png[align=center]
+
+[.column.is-onethird]
+.Threats to quality
+* Security
+* Reliability
+* Efficiency
+
+
+[.notes]
+--
+* 2018, the NPM package *event-stream* was attacked. 
+* This package has more than 1.5 million downloads per week and has 1,600 dependent packages.
+** Délivré le 4 Septembre 2018
+** découvert le 20 novembre 2018 (2.5 months)
+--
+
+[.columns]
+== Downstream Unpredictability
+
+[.column.is-two-thirds]
+image::ssc-downstream.png[align=center]
+
+[.column]
+.Unpredictability
+* Developers cannot master the impact of new requirements
+** Hardware: Memory, CPU, etc.
+** Software: OS, VM, etc.
+
+== Hypotheses and Approach
+
+.Hypotheses
+[.block.font-size-82]
+* Developers do not have *full control* over the *third-party software artifacts* used by their software
+* These *artifacts* have an *impact on energy consumption and obsolescence*
+
+image::simple-chain.svg[align=center]
+
+.Approach
+[.block.font-size-82]
+Provide developers with simpler and more accurate information about +
+the *Software Supply Chain*
+
+
+
+== Questions de recherche 
+
+. Comment la consommation d'énergie et les émissions de carbone évoluent-elles entre les différentes versions des frameworks REST Python ?
+. Existe-t-il des tendances statistiquement significatives en matière de consommation d'énergie et d'émissions de carbone au fil du temps pour chaque framework ?
+. Les différentes versions des frameworks présentent-elles des changements significatifs en matière de consommation d'énergie et d'émissions de carbone tout au long de leur évolution ?
+
+
+
+== Aiohttp
+
+
+.Aiohttp total kgCO~2~eq emissions mean by version with change point
+image::pettitt_emission_emissions_aiohttp.png[align=center]
+
+== BáiZé
+
+.BáiZé total kgCO~2~eq emissions mean by version with change point
+image::pettitt_emission_emissions_baize.png[align=center]
+
+== Django 
+
+.Django total kgCO~2~eq emissions mean by version with change point
+image::pettitt_emission_emissions_django.png[align=center]
+
+== FastAPI
+
+.FastAPI total kgCO~2~eq emissions mean by version with change point
+image::pettitt_emission_emissions_fastapi.png[align=center]
+
+== Muffin
+
+.Muffin total kgCO~2~eq emissions mean by version with change point
+image::pettitt_emission_emissions_muffin.png[align=center]
+
+
+== RQ1 : Évolution de l'énergie et des émissions selon les différentes versions du cadre
+
+* Starlette presents the most consistent case of decreasing carbon emissions.
+* Django presents the most pronounced case of deterioration.
+
+== RQ2 : Signification statistique des tendances en matière d'énergie et d'émissions.
+
+Five of the six evaluated frameworks exhibit a statistically 
+
+== RQ3 : Points clés de changement significatifs en matière de consommation d'énergie et d'émissions de carbone.
+
+
+
+
+
+[#conclusion]
+[.impact]
+== Conclusion

@@ -1,0 +1,57 @@
+stages:
+  - build
+  - check
+  - deploy
+
+variables:
+  GIT_SUBMODULE_STRATEGY: recursive
+
+slides:
+  image: docker-registry.univ-nantes.fr/sunye-g/docker-asciidoctor-revealjs
+  services:
+    - name: docker.io/yuzutech/kroki
+      alias: kroki
+  stage: build
+  script:
+   - make slides
+  artifacts:
+    paths:
+      - build/
+
+book:
+  image: docker-registry.univ-nantes.fr/sunye-g/docker-asciidoctor-revealjs
+  services:
+    - name: docker.io/yuzutech/kroki
+      alias: kroki
+  stage: build
+  script:
+   - make book
+  artifacts:
+    paths:
+      - build/
+
+check-links:
+  stage: check
+  image: 
+    name: ghcr.io/linkchecker/linkchecker:latest
+    entrypoint: [""]
+  script:
+    - cd build/site
+    - linkchecker --ignore-url 'https://fonts.googleapis.com/.*' 
+          --ignore-url 'https://cdnjs.cloudflare.com/.*'    
+          --ignore-url '.*reveal.js.*'    
+          index.html
+
+pages:
+  image: alpine:latest
+  stage: deploy
+  script:
+   - apk add --no-cache rsync && \
+   - mkdir -p public
+   - rsync -r build/site/ public
+   - rsync -r build/book/ public
+  artifacts:
+    paths:
+      - public
+  only:
+    - main
