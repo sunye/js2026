@@ -65,7 +65,7 @@ image::ssc-providers.png[align=center,height=800px]
 ** Licence
 
 [.columns.wrap]
-== 2025 Numbers
+== Quelques chiffres pour 2025
 
 [.column]
 image::sonatype-growth.png[align=center,width=800px]
@@ -75,20 +75,20 @@ image::sonatype-downloads.png[align=center,width=600px]
 
 [.column]
 [.block]
-About 8M  Software Artifacts Currently Available (Java, JavaScript, Python, .NET) +
-(Sonatype Report 2025)
+Environ 8 millions d'artefacts logiciels sont actuellement disponibles (Java, JavaScript, Python, .NET) +
+(Rapport Sonatype 2025)
 
 [.columns]
-== Upstream Risks
+== Risques en amont
 
 [.column.is-two-thirds]
 image::ssc-problems.png[align=center]
 
 [.column.is-onethird]
-.Threats to quality
-* Security
-* Reliability
-* Efficiency
+.Menaces pesant sur les facteurs de qualité
+* Sécurité
+* Fiabilité
+* Efficacité
 
 
 [.notes]
@@ -99,32 +99,27 @@ image::ssc-problems.png[align=center]
 ** découvert le 20 novembre 2018 (2.5 months)
 --
 
-[.columns]
-== Downstream Unpredictability
+== Choix entre artefacts équivalents
 
-[.column.is-two-thirds]
-image::ssc-downstream.png[align=center]
+image::dependency-choices.svg[align=center]
 
-[.column]
-.Unpredictability
-* Developers cannot master the impact of new requirements
-** Hardware: Memory, CPU, etc.
-** Software: OS, VM, etc.
+== Choix entre différentes versions d'un même artefact
 
-== Hypotheses and Approach
+image::version-choice.svg[align=center]
 
-.Hypotheses
+== Hypothèses et approche
+
+.Hypothèses
 [.block.font-size-82]
-* Developers do not have *full control* over the *third-party software artifacts* used by their software
-* These *artifacts* have an *impact on energy consumption and obsolescence*
+* Les développeurs n'ont pas le *contrôle total* sur les *composants logiciels tiers* utilisés par leurs applications
+* Ces *composants* ont un *impact sur la consommation d'énergie*
 
 image::simple-chain.svg[align=center]
 
-.Approach
+.Approche
 [.block.font-size-82]
-Provide developers with simpler and more accurate information about +
-the *Software Supply Chain*
-
+Fournir aux développeurs des informations plus simples et plus précises sur +
+la *chaîne d'approvisionnement logicielle*
 
 
 == Questions de recherche 
@@ -133,50 +128,178 @@ the *Software Supply Chain*
 . Existe-t-il des tendances statistiquement significatives en matière de consommation d'énergie et d'émissions de carbone au fil du temps pour chaque framework ?
 . Les différentes versions des frameworks présentent-elles des changements significatifs en matière de consommation d'énergie et d'émissions de carbone tout au long de leur évolution ?
 
+[.impact]
+== Expériences
 
+== Configuration expérimentale
+
+[.block]
+.Objectif
+Analyse l'évolution de la consommation d'énergie et des
+émissions de carbone des frameworks REST en Python
+
+* Artefacts (_frameworks_) :
+** Aiohttp, Django, FastAPI et Starlette 
+** BáiZé et Muffin
+
+== Benchmark
+
+.Workload
+* une page HTML simple ("hello-world")
+* téléchargement d'un fichier, et
+* un appel API (requête POST)
+
+.Outils
+* HEY :  util de benchmark HTTP 
+* CodeCarbon : mesure de la consommation d'énergie et des émissions de carbone
+
+.Machines
+* Cloud AWS
+* Région : EUA
+
+== Charge de travail
+
+* 30.000 requêtes par exécution 
+* 64 connexions simultanées.
+* 20 exécutions indépendantes par version
+* Exécutions de pré-chauffe ignorées
+
+
+== Procédure
+
+.Artefacts
+* Version récupérées à partir des dépôts PyPI officiels
+* 1.481 artefacts au total
+** Exclusion des version de développement et des versions dont la production ne marchait pas
+
+.Machines 
+* Linux Ubuntu 24.04.4 LTS
+* Instance EC2 d'Amazon Web Services (AWS) de type m7i-flex.large,
+* Processeur Intel Xeon Platinum 8488C, 8 Go de RAM et d'un volume EBS de 100 Go de type gp3
+
+[.impact]
+== Résultats
 
 == Aiohttp
 
-
 .Aiohttp total kgCO~2~eq emissions mean by version with change point
 image::pettitt_emission_emissions_aiohttp.png[align=center]
+
+[.block.center]
+Réduction constante des émissions de CO~2~
 
 == BáiZé
 
 .BáiZé total kgCO~2~eq emissions mean by version with change point
 image::pettitt_emission_emissions_baize.png[align=center]
 
+[.block.center]
+Changements négligeables
+
 == Django 
 
 .Django total kgCO~2~eq emissions mean by version with change point
 image::pettitt_emission_emissions_django.png[align=center]
+
+[.block.center]
+Augmentation significative des émissions de CO~2~
 
 == FastAPI
 
 .FastAPI total kgCO~2~eq emissions mean by version with change point
 image::pettitt_emission_emissions_fastapi.png[align=center]
 
+[.block.center]
+Augmentation significative des émissions de CO~2~
+
 == Muffin
 
 .Muffin total kgCO~2~eq emissions mean by version with change point
 image::pettitt_emission_emissions_muffin.png[align=center]
 
+[.block.center]
+Augmentation lente mais statistiquement significative des émissions de carbone 
+
+== Starlette
+
+.Starlette total kgCO~2~eq emissions mean by version with change point
+image::pettitt_emission_emissions_starlette.png[align=center]
+
+[.block.center]
+Amélioration claire et durable de l'efficacité énergétique
+
+[.impact]
+== Discussion
+
 
 == RQ1 : Évolution de l'énergie et des émissions selon les différentes versions du cadre
 
-* Starlette presents the most consistent case of decreasing carbon emissions.
-* Django presents the most pronounced case of deterioration.
+* Starlette présente la baisse la plus constante des émissions de carbone
+* Django présente la détérioration la plus marquée 
 
 == RQ2 : Signification statistique des tendances en matière d'énergie et d'émissions.
 
-Five of the six evaluated frameworks exhibit a statistically 
+* Tendance monotone statistiquement significative pour 5 artefacts sur 6 
+* Aucune tendance significative pour BáiZé
+
+[.notes]
+--
+Cinq des six cadres évalués présentent une tendance monotone statistiquement
+significative des émissions de carbone selon l'analyse de Mann-Kendall,
+ce qui indique que les changements de direction décrits dans la question de recherche 1
+ne sont pas imputables à une variation aléatoire. La seule exception est BáiZé
+(𝑝 = 0,2520, 𝜏 = 0,204), pour lequel aucune tendance significative n'est détectée.
+--
+
 
 == RQ3 : Points clés de changement significatifs en matière de consommation d'énergie et d'émissions de carbone.
 
+* Les 5 artefacts présentent *au moins* un point de clé de changement 
+* Analyse statique du code source de ces points clés{nbsp}:
+** lignes de code source (SLOC)
+** complexité cyclomatique
+** estimations de Halstead{nbsp}: difficulté, l'effort et le nombre de défauts 
 
+== RQ3 : Analyse statique du code
 
+[.block]
+* Augmentation du nombre de lignes de code, mais pas de tendance observée 
+** FastAPI et Django : augmentation des SLOC et de la consommation 
+** Aiohttp et Starlette : augmentation des SLOC, mais diminution de la consommation 
+
+[.notes]
+--
+Les six cadres évalués présentent tous au moins un point de changement statistiquement
+significatif détecté par le test de Pettitt (𝛼 = 0,05), ce qui
+indique qu'aucun d'entre eux n'a conservé un comportement de référence stable
+tout au long de l'historique de leurs versions, bien que Muffin et BáiZé ne présentent
+des points de changement significatifs que pour un sous-ensemble de métriques. Les variations mesurables
+de la consommation d'énergie et des émissions de carbone constituent donc
+une caractéristique constante de l'évolution des frameworks plutôt que des
+phénomènes isolés.
+--
 
 
 [#conclusion]
 [.impact]
 == Conclusion
+
+== Conclusion 
+
+* Les résultats montrent un comportement hétérogène 
+
+* Aiohttp et Starlette{nbsp}:  diminutions statistiquement significatives de leur consommation d'énergie
+* Django et FastAPI{nbsp}: des tendances à la hausse
+* BáiZé et Muffin{nbsp}: largement stables 
+
+{empty} +
+
+[.block]
+* Des changements sur Starlette impactent directement la consommation de FastAPI +
+* Le comportement énergétique d'un artefact ne peut pas toujours être compris de manière isolée 
+
+
+[.notes]
+--
+* Muffin présentant un léger gain statistiquement détectable, mais pratiquement négligeable.
+--
